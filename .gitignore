@@ -1,7 +1,2 @@
-
-node_modules
+﻿node_modules/
 .env
-dist
-build
-coverage
-.vscode/settings.json
