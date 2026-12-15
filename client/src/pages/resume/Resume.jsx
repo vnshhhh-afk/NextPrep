@@ -20,7 +20,7 @@ export default function Resume() {
   const [animatedScore, setAnimatedScore] = useState(0);
 
   useEffect(() => {
-    getLatestResume().then((data) => setResume(data.resume)).catch(() => setError("Couldn’t load your previous résumé analysis.")).finally(() => setLoading(false));
+    getLatestResume().then((data) => setResume(data.resume)).catch(() => setError("Couldn’t load your previous resume analysis.")).finally(() => setLoading(false));
   }, []);
 
   useEffect(() => {
@@ -91,7 +91,7 @@ export default function Resume() {
   const copyReview = async () => {
     if (!resume) return;
     const review = [
-      `Résumé review: ${resume.file_name}`,
+      `Resume review: ${resume.file_name}`,
       `ATS score: ${resume.ats_score}/100`,
       feedback.jobDescriptionProvided ? `Job match: ${feedback.jobMatchScore}%` : null,
       feedback.summary ? `Summary: ${feedback.summary}` : null,
@@ -125,7 +125,7 @@ export default function Resume() {
     <form onSubmit={submit} className="mt-10 rounded-[24px] border border-[#D8E5FF] bg-white p-6 sm:p-7">
       <label htmlFor="resume" onDragOver={(event) => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={dropFile} className={`block rounded-2xl border-2 border-dashed bg-[#F6F9FF] p-7 text-center transition sm:p-10 ${dragging ? "border-[#0057FF] bg-[#E6EEFF]" : "border-[#B9CEFF] hover:border-[#0057FF]"}`}>
         <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#E6EEFF] text-xl text-[#0057FF]" aria-hidden="true">↑</span>
-        <span className="mt-4 block text-sm font-bold text-[#16213d]">{file ? file.name : "Choose a résumé to upload"}</span>
+        <span className="mt-4 block text-sm font-bold text-[#16213d]">{file ? file.name : "Choose a resume to upload"}</span>
         <span className="mt-1 block text-xs leading-5 text-slate-500">Drop a file here or browse · PDF, DOCX, or TXT · Maximum 5 MB</span>
         <input ref={inputRef} id="resume" name="resume" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" onChange={(event) => chooseFile(event.target.files[0])} className="sr-only" />
       </label>
@@ -134,7 +134,7 @@ export default function Resume() {
       <label htmlFor="jobDescription" className="mt-6 block text-sm font-bold">Job description <span className="font-medium text-slate-400">(optional)</span></label>
       <textarea id="jobDescription" value={jobDescription} onChange={(event) => setJobDescription(event.target.value)} maxLength={10000} placeholder="Paste the role description to check keyword alignment…" className="mt-2 min-h-28 w-full resize-y rounded-xl border border-slate-200 bg-[#FBFAF8] p-3.5 text-sm leading-6 outline-none placeholder:text-slate-400 focus:border-[#0057FF] focus:ring-4 focus:ring-[#E6EEFF]" /><p className="mt-1 text-right text-xs text-slate-400">{jobDescription.length.toLocaleString()}/10,000</p>
       {error && <p role="alert" className="mt-4 text-sm font-semibold text-[#C63D32]">{error}</p>}
-      <button type="submit" disabled={uploading} className="mt-5 inline-flex rounded-xl bg-[#0057FF] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#0047D1] disabled:cursor-not-allowed disabled:opacity-60">{uploading ? "Analysing résumé…" : "Analyse résumé"}</button>
+      <button type="submit" disabled={uploading} className="mt-5 inline-flex rounded-xl bg-[#0057FF] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#0047D1] disabled:cursor-not-allowed disabled:opacity-60">{uploading ? "Analysing resume…" : "Analyse resume"}</button>
     </form>
 
     {uploading && <section className="resume-analysis-loader mt-8 rounded-[24px] border border-[#D8E5FF] bg-white p-6 sm:p-7" aria-live="polite"><div className="flex items-start gap-4"><div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E6EEFF] text-xl text-[#0057FF]" aria-hidden="true"><span className="resume-loader-dot">✦</span></div><div><p className="text-xs font-bold tracking-[0.13em] text-[#0057FF]">AI REVIEW IN PROGRESS</p><h2 className="mt-2 font-display text-xl font-bold tracking-tight">{["Reading your résumé", "Checking impact and ATS structure", "Comparing role alignment", "Preparing your tailored feedback"][loadingStep]}</h2><p className="mt-2 text-sm leading-6 text-slate-500">This usually takes a few seconds. Keep this page open while we prepare your results.</p></div></div><div className="mt-6 flex gap-2">{[0, 1, 2, 3].map((step) => <span key={step} className={`h-1.5 flex-1 rounded-full transition-colors ${step <= loadingStep ? "bg-[#0057FF]" : "bg-slate-100"}`} />)}</div></section>}
